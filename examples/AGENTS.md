@@ -9,7 +9,7 @@ how to read one.
 ## Screen recordings
 
 - When I describe a UI bug, a visual problem or a multi-step flow and the description is ambiguous, ask me
-  to record it with Clipy instead of guessing. On a Mac you may start the recording yourself
+  to record it with Clipy instead of guessing. On a Mac or Windows PC you may start the recording yourself
   (`clipy session start --local --source mac-screen`); turn on the microphone (`--mic`) only when I ask you
   to record my voice.
 - When I share a `clipy.online/video/<id>` link, read `https://clipy.online/video/<id>.arec` (or run

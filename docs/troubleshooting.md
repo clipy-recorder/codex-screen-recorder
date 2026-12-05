@@ -45,12 +45,16 @@ An older Clipy entry is in your Codex config. Clipy's setup prints the exact fix
 ## Recording
 
 **Codex says it can't record my Windows screen**
-That's expected today: agents can't start a real-screen recording on Windows. Record with the
-[Clipy app](https://clipy.online/download) yourself and give Codex the share link or the `recording.arec`
-path. Codex can still record a single browser tab on Windows (`--source chrome-for-clipy`).
+It can, through the Clipy Windows app. The Clipy skill in @clipy/cli 0.21.0 and earlier wrongly says Windows
+has no real-screen path for agents, so Codex may believe it. Keep the Clipy app open and tell Codex:
 
-**"Clipy is not open" on a Mac**
-Codex records your real Mac screen through the Clipy app. Open the Clipy app (or Clipy Local) and try again.
+> Use `clipy session start --local --source mac-screen --mic`. It records through the Clipy app on Windows too.
+
+(`mac-screen` means "through the Clipy desktop app" on both systems.) Once a newer @clipy/cli is out, re-run the
+installer to update the skill and the reminder isn't needed.
+
+**"Clipy is not open"**
+Codex records your real screen through the Clipy app on a Mac or Windows PC. Open the Clipy app (or Clipy Local) and try again.
 The first time, Clipy asks whether AI agents may start recordings; allow it once.
 
 **The recording has no voice in it**

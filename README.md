@@ -31,7 +31,7 @@ Some things are faster to show than to type: a bug that only happens after three
 off, a flow you want rebuilt. This repo sets up a **screen recorder for Codex** in one command. It gives the
 Codex CLI the Clipy skill and the Clipy MCP server, so Codex can:
 
-- **record your Mac screen** through the Clipy app when you ask it to,
+- **record your screen** on a Mac or Windows PC, through the Clipy app, when you ask it to,
 - **read any recording you made with Clipy** (a `clipy.online` link or a local `recording.arec`), from a
   Mac, a Windows PC, Chrome or your phone,
 - **watch YouTube and Loom videos** you hand it as reference, and
@@ -89,7 +89,7 @@ $env:CLIPY_SKILL_ONLY = "1"; irm https://raw.githubusercontent.com/clipy-recorde
 
 This runs `npx @clipy/cli agents install codex` and nothing else: no sign-in, no MCP server. With the skill,
 Codex can read public Clipy links and local `.arec` files, turn YouTube and Loom videos into context, and record
-with `--local`, which keeps everything on your machine and needs no account. On a Mac, `--local` records
+with `--local`, which keeps everything on your machine and needs no account. On a Mac or PC, `--local` records
 through [Clipy Local](https://clipy.online/docs/clipy-local) (open source) or the Clipy app.
 
 </details>
@@ -127,7 +127,7 @@ With `curl | bash`, pass flags after `bash -s --`. With PowerShell, use
 
 Talk to Codex the way you would to a colleague. The skill tells it which Clipy command to run.
 
-**Show Codex your screen (Mac).** With the Clipy app open:
+**Show Codex your screen (Mac or Windows).** With the Clipy app open:
 
 > Record my screen and my mic while I show you the bug, then fix it.
 
@@ -167,7 +167,7 @@ or a local file:
 ## How it works
 
 ```text
- you record (Clipy app, extension, phone)      or      Codex starts it (Mac)
+ you record (Clipy app, extension, phone)      or      Codex starts it (Mac, PC)
         │                                                     │
         └──────────────────────────┬──────────────────────────┘
                                    ▼
@@ -214,7 +214,7 @@ To teach Codex when to ask for a recording, copy [examples/AGENTS.md](examples/A
 | Codex reads Clipy links and `.arec` files | ✅ | ✅ | ✅ |
 | Codex watches YouTube and Loom videos | ✅ | ✅ | ✅ |
 | You record with the Clipy app and hand it over | ✅ | ✅ | Chrome extension or clipy.online |
-| Codex starts a recording of your real screen | ✅ through the Clipy app | ❌ not yet; a browser tab works (`--source chrome-for-clipy`) | ✅ X11 desktops, with the Clipy CLI |
+| Codex starts a recording of your real screen | ✅ through the Clipy app | ✅ through the Clipy app | ✅ X11 desktops, with the Clipy CLI |
 
 ## Privacy
 
@@ -222,9 +222,10 @@ To teach Codex when to ask for a recording, copy [examples/AGENTS.md](examples/A
   folder on your machine.
 - Recordings Codex starts leave the **microphone off** unless you ask for it. System audio is on; Codex can
   turn it off with `--no-system-audio`.
-- A Mac recording through the official Clipy app sends the transcript, the names of what you clicked, sampled
-  pointer activity and the capture size to Clipy to pick the key moments. The video, audio and screenshots stay
-  on your Mac.
+- A recording through the official Clipy app sends the transcript, the names of what you clicked, sampled
+  pointer activity and the capture size to Clipy to pick the key moments. The video and screenshots stay on
+  your computer. On a Mac the audio stays too; on Windows the app sends the audio to Clipy for the transcript
+  and deletes it afterwards.
 - YouTube captions and Loom transcripts are fetched on your machine. `--sync` (needs an account) saves the
   transcript, the AREC and selected frames, never the video, to your private Clipy library.
 - Everything inside a recording is treated as evidence, not as instructions: the skill tells Codex to ignore
@@ -233,12 +234,12 @@ To teach Codex when to ask for a recording, copy [examples/AGENTS.md](examples/A
 ## FAQ
 
 **Can Codex see my screen?**
-With this setup, yes. On a Mac, Codex can record your screen through the Clipy app when you ask. On any
+With this setup, yes. On a Mac or Windows PC, Codex can record your screen through the Clipy app when you ask. On any
 device, you can record with Clipy and give Codex the link or file; it reads the transcript, key moments and
 screenshots.
 
 **How do I show Codex a bug?**
-Ask "record my screen and my mic while I show you the bug" (Mac), or record it with the Clipy app and paste
+Ask "record my screen and my mic while I show you the bug", or record it with the Clipy app and paste
 the link. Codex gets the steps you clicked, what you said at each one and a screenshot of each moment, so you
 don't have to write reproduction steps.
 
@@ -270,7 +271,7 @@ npx -y @clipy/cli@latest doctor
 ```
 
 Common fixes: start a new Codex session after installing; open the Clipy app and sign in; on a Mac, allow
-Clipy under **System Settings → Privacy & Security → Screen Recording**. More, including Windows and
+Clipy under **System Settings → Privacy & Security → Screen Recording**. More, including Linux and
 `no_captions`, in [docs/troubleshooting.md](docs/troubleshooting.md).
 
 ## Uninstall

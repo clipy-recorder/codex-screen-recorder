@@ -118,7 +118,7 @@ case "$OS" in
     ;;
   linux | wsl)
     say "Codex can record a Linux X11 desktop with the Clipy CLI. To show Codex a Mac or"
-    say "Windows screen, record with the Clipy app there and hand Codex the link or file."
+    say "Windows screen, run Codex there with the Clipy app open."
     ;;
 esac
 
