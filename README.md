@@ -138,7 +138,7 @@ allow it once. The normal Clipy recording indicator is visible the whole time.
 **Hand Codex a recording you made (any device).** Record with the Clipy app, the Chrome extension, your phone
 or clipy.online, then paste the link:
 
-> Read https://clipy.online/video/&lt;id&gt; and do what I asked in it.
+> Read `https://clipy.online/video/<id>` and do what I asked in it.
 
 or a local file:
 
@@ -146,8 +146,8 @@ or a local file:
 
 **Hand Codex a video.**
 
-> Watch https://www.youtube.com/watch?v=&lt;id&gt; and implement what it builds.<br>
-> Here's the Loom with the feedback: https://www.loom.com/share/&lt;id&gt;. Turn it into a checklist and do it.
+> Watch `https://www.youtube.com/watch?v=<id>` and implement what it builds.<br>
+> Here's the Loom with the feedback: `https://www.loom.com/share/<id>`. Turn it into a checklist and do it.
 
 **Find something you recorded before** (needs the MCP server or a sign-in):
 

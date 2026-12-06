@@ -56,7 +56,7 @@ jobs:
         if: matrix.shell == 'pwsh'
         shell: pwsh
         run: |
-          $issues = Invoke-ScriptAnalyzer -Path install.ps1, tests/install.test.ps1 -Severity Error, Warning -ExcludeRule PSAvoidUsingWriteHost, PSUseApprovedVerbs, PSUseShouldProcessForStateChangingFunctions, PSReviewUnusedParameter
+          $issues = @('install.ps1', 'tests/install.test.ps1') | ForEach-Object { Invoke-ScriptAnalyzer -Path $_ -Severity Error, Warning -ExcludeRule PSAvoidUsingWriteHost, PSUseApprovedVerbs, PSUseShouldProcessForStateChangingFunctions, PSReviewUnusedParameter }
           $issues | Format-Table -AutoSize | Out-String | Write-Host
           if ($issues) { exit 1 }
       - name: Installer tests
