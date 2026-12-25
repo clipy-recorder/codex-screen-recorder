@@ -264,6 +264,12 @@ Yes. For Claude Code, use [claude-code-screen-recorder](https://github.com/clipy
 (it adds a Record button and `/record`). For any of them, `npx @clipy/cli@latest setup cursor` (or `windsurf`,
 `opencode`) does the same as this repo.
 
+## Learn more
+
+- [Clipy for Codex](https://clipy.online/for/codex): what Codex gets from a recording, with examples.
+- [Let your AI agents watch videos](https://clipy.online/ai-watch-videos): hand Codex a YouTube or Loom link.
+- [Clipy for AI agents](https://clipy.online/for-agents): the same recording in Claude Code, Cursor and ChatGPT.
+
 ## Troubleshooting
 
 ```bash
