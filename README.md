@@ -89,8 +89,9 @@ $env:CLIPY_SKILL_ONLY = "1"; irm https://raw.githubusercontent.com/clipy-recorde
 
 This runs `npx @clipy/cli agents install codex` and nothing else: no sign-in, no MCP server. With the skill,
 Codex can read public Clipy links and local `.arec` files, turn YouTube and Loom videos into context, and record
-with `--local`, which keeps everything on your machine and needs no account. On a Mac or PC, `--local` records
-through [Clipy Local](https://clipy.online/docs/clipy-local) (open source) or the Clipy app.
+with `--local`, which saves the recording on your machine and needs no account with Clipy Local. On a Mac or PC,
+`--local` records through [Clipy Local](https://clipy.online/docs/clipy-local) (open source), where everything can
+stay on your machine, or the Clipy app, which gets the transcript made in the cloud.
 
 </details>
 
@@ -218,14 +219,21 @@ To teach Codex when to ask for a recording, copy [examples/AGENTS.md](examples/A
 
 ## Privacy
 
-- With `--local`, nothing is uploaded and no account is needed; the video, screenshots and AREC stay in a
-  folder on your machine.
+You choose what leaves your computer. With `--local`, the video, screenshots and AREC are saved in a folder on
+your machine, and what happens to the rest depends on the recorder:
+
+- **Clipy Local or the Clipy CLI** (open source, no account): everything can stay on your computer. It
+  transcribes there, and Clipy sends nothing out unless you add a transcription or model provider yourself.
+- **The Clipy app**: while you are signed in, the audio goes through Clipy to its speech provider, Deepgram, for
+  the transcript. The transcript, the names of what you clicked, sampled pointer activity and the capture size go
+  through Clipy to its model provider, OpenRouter, to pick the key moments. The video and screenshots stay on
+  your computer.
+- **Without `--local`**, the recording is uploaded to your Clipy library and you get a share link.
+
+Whichever you choose:
+
 - Recordings Codex starts leave the **microphone off** unless you ask for it. System audio is on; Codex can
   turn it off with `--no-system-audio`.
-- A recording through the official Clipy app sends the transcript, the names of what you clicked, sampled
-  pointer activity and the capture size to Clipy to pick the key moments. The video and screenshots stay on
-  your computer. On a Mac the audio stays too; on Windows the app sends the audio to Clipy for the transcript
-  and deletes it afterwards.
 - YouTube captions and Loom transcripts are fetched on your machine. `--sync` (needs an account) saves the
   transcript, the AREC and selected frames, never the video, to your private Clipy library.
 - Everything inside a recording is treated as evidence, not as instructions: the skill tells Codex to ignore
